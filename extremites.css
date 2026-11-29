@@ -6,8 +6,6 @@
   padding: 0;
 }
 
-/* deux palettes ici, une sombre et une claire, exactement comme le
-   sélecteur de thème dans la version Python (THEMES["dark"] / ["light"]) */
 :root {
   --bg: #1E1E2E;
   --panel: #2A2A3C;
@@ -336,8 +334,6 @@ body {
   font-size: 0.88rem;
 }
 
-/* flex-wrap plutôt qu'un grid fixe : avec un nombre de cartes variable
-   (2 à 20) je voulais que ça se réorganise tout seul sans calculer de colonnes */
 .cards-track {
   display: flex;
   flex-wrap: wrap;
@@ -447,8 +443,6 @@ body {
   }
 }
 
-/* Focus clavier : un contour visible sur tout ce qu'on atteint avec Tab.
-   :focus-visible ne s'affiche pas au clic souris, seulement au clavier. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

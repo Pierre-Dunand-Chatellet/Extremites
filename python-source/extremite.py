@@ -4,31 +4,25 @@ import os
 import sys
 
 def resource_path(relative_path):
-    """Retourne le chemin correct en développement ET dans le .exe PyInstaller."""
     if hasattr(sys, '_MEIPASS'):
         return os.path.join(sys._MEIPASS, relative_path)
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), relative_path)
 
 
 class CardGame(tk.Tk):
-    """
-    Jeu de Cartes — Interface graphique Tkinter
-    Avec bascule Mode Nocturne / Mode Jour
-    """
 
     FONT = "Segoe UI"
 
-    # ── Palettes de couleurs ─────────────────────────────────────
     THEMES = {
         "dark": {
-            "BG": "#1E1E2E",       # Bleu nuit profond
-            "PANEL": "#2A2A3C",    # Bleu-gris désaturé
-            "ACCENT": "#89B4FA",   # Bleu pastel
-            "GOLD": "#E5C890",     # Or sable doux
-            "WHITE": "#CDD6F4",    # Blanc cassé
-            "MUTED": "#7F849C",    # Gris bleuté
-            "BTN_HOVER": "#74C7EC",# Cyan doux
-            "GREEN": "#A6E3A1",    # Vert tendre
+            "BG": "#1E1E2E",
+            "PANEL": "#2A2A3C",
+            "ACCENT": "#89B4FA",
+            "GOLD": "#E5C890",
+            "WHITE": "#CDD6F4",
+            "MUTED": "#7F849C",
+            "BTN_HOVER": "#74C7EC",
+            "GREEN": "#A6E3A1",
             "SCORE_J1": "#89B4FA",
             "SCORE_J2": "#F9E2AF",
             "SHADOW": "#000000"
@@ -59,19 +53,17 @@ class CardGame(tk.Tk):
         self.geometry("900x720")
         self.resizable(False, False)
 
-        # ─ État du thème ──────────────────────────────────
         self.is_dark = True
         self.colors = self.THEMES["dark"]
         self.configure(bg=self.colors["BG"])
 
-        # ─ État de la partie ──────────────────────────────
-        self.mode         = None    # "pvp" | "bot"
+        self.mode         = None
         self.cards        = []
-        self.nb_cards_val = 10      # nombre de cartes courant
+        self.nb_cards_val = 10
         self.score_j1     = 0
         self.score_j2     = 0
-        self.cur_player   = 1       # PvP uniquement
-        self.bot_turn     = False   # Mode bot uniquement
+        self.cur_player   = 1
+        self.bot_turn     = False
         self.nb_var       = None    
 
         self.container = tk.Frame(self, bg=self.colors["BG"])
@@ -79,19 +71,13 @@ class CardGame(tk.Tk):
 
         self.show_mode_selection()
 
-    # ══════════════════════════════════════════════════════
-    # HELPERS
-    # ══════════════════════════════════════════════════════
-
     def clear(self):
-        """Supprime tous les widgets de l'écran courant."""
         for w in self.container.winfo_children():
             w.destroy()
 
     def make_btn(self, parent, text, cmd,
                  color=None, hover=None, width=28,
                  font_size=12, padx_=20, pady_=10):
-        """Crée un bouton stylisé avec effet de survol."""
         c  = color or self.colors["ACCENT"]
         hv = hover or self.colors["BTN_HOVER"]
         b = tk.Button(
@@ -108,21 +94,15 @@ class CardGame(tk.Tk):
         return b
 
     def toggle_theme(self):
-        """Alterne entre le mode Jour et le mode Nocturne."""
         self.is_dark = not self.is_dark
         self.colors = self.THEMES["dark"] if self.is_dark else self.THEMES["light"]
         self.configure(bg=self.colors["BG"])
         self.container.config(bg=self.colors["BG"])
         self.show_mode_selection()
 
-    # ══════════════════════════════════════════════════════
-    # ÉCRAN 1 — Sélection du mode de jeu
-    # ══════════════════════════════════════════════════════
-
     def show_mode_selection(self):
         self.clear()
 
-        # — Barre supérieure avec bouton de thème —
         top_bar = tk.Frame(self.container, bg=self.colors["BG"])
         top_bar.pack(fill="x", padx=20, pady=(15, 0))
 
@@ -143,7 +123,6 @@ class CardGame(tk.Tk):
                  font=(self.FONT, 11, "italic"),
                  bg=self.colors["BG"], fg=self.colors["MUTED"]).pack(pady=(0, 36))
 
-        # Encadré des règles
         rules_panel = tk.Frame(self.container, bg=self.colors["PANEL"])
         rules_panel.pack(padx=90, fill="x")
 
@@ -159,7 +138,6 @@ class CardGame(tk.Tk):
                  bg=self.colors["PANEL"], fg=self.colors["MUTED"],
                  justify="center").pack(pady=(0, 18))
 
-        # Boutons de sélection de mode
         btn_area = tk.Frame(self.container, bg=self.colors["BG"])
         btn_area.pack(pady=40)
 
@@ -178,10 +156,6 @@ class CardGame(tk.Tk):
         self.mode = m
         self.show_card_count()
 
-    # ══════════════════════════════════════════════════════
-    # ÉCRAN 2 — Choix du nombre de cartes
-    # ══════════════════════════════════════════════════════
-
     def show_card_count(self):
         self.clear()
 
@@ -195,7 +169,6 @@ class CardGame(tk.Tk):
                  font=(self.FONT, 12, "italic"),
                  bg=self.colors["BG"], fg=self.colors["MUTED"]).pack(pady=(0, 42))
 
-        # Panneau de saisie
         panel = tk.Frame(self.container, bg=self.colors["PANEL"])
         panel.pack(padx=120, fill="x")
 
@@ -226,12 +199,10 @@ class CardGame(tk.Tk):
                  bg=self.colors["PANEL"], fg=self.colors["WHITE"], width=3).pack(side="left")
         _make_step_btn(stepper_row, "+", self._inc).pack(side="left", padx=10)
 
-        # On limite de nouveau à 20 cartes max pour forcer 2 lignes de 10
         tk.Label(panel, text="Min : 2  ·  Max : 20",
                  font=(self.FONT, 10, "italic"),
                  bg=self.colors["PANEL"], fg=self.colors["MUTED"]).pack(pady=(8, 22))
 
-        # Boutons d'action
         btn_area = tk.Frame(self.container, bg=self.colors["BG"])
         btn_area.pack(pady=36)
 
@@ -261,14 +232,9 @@ class CardGame(tk.Tk):
             self.bot_turn = random.choice([True, False])
         self.show_game()
 
-    # ══════════════════════════════════════════════════════
-    # ÉCRAN 3 — Plateau de jeu
-    # ══════════════════════════════════════════════════════
-
     def show_game(self):
         self.clear()
 
-        # — Barre de titre —
         hdr = tk.Frame(self.container, bg=self.colors["PANEL"], height=55)
         hdr.pack(fill="x")
         hdr.pack_propagate(False)
@@ -284,7 +250,6 @@ class CardGame(tk.Tk):
                            bg=self.colors["PANEL"], fg=self.colors["MUTED"])
         self.rl.pack(side="right", padx=25)
 
-        # — Scores —
         sf = tk.Frame(self.container, bg=self.colors["BG"])
         sf.pack(fill="x", padx=50, pady=(15, 0))
 
@@ -314,24 +279,20 @@ class CardGame(tk.Tk):
                  font=(self.FONT, 32, "bold"),
                  bg=self.colors["BG"], fg=self.colors["SCORE_J2"]).pack()
 
-        # — Séparateur —
         tk.Frame(self.container, bg=self.colors["PANEL"], height=1).pack(fill="x", padx=40, pady=10)
 
-        # — Indicateur de tour —
         self.tv = tk.StringVar()
         self._upd_turn()
         tk.Label(self.container, textvariable=self.tv,
                  font=(self.FONT, 12, "italic"),
                  bg=self.colors["BG"], fg=self.colors["MUTED"]).pack(pady=(0, 6))
 
-        # — Canvas des cartes —
         self.cc = tk.Canvas(self.container, bg=self.colors["BG"],
                             highlightthickness=0, height=220)
         self.cc.pack(fill="x", padx=20)
         self.cc.bind("<Configure>", lambda e: self._redraw())
         self.after(60, self._redraw)
 
-        # — Boutons —
         bf = tk.Frame(self.container, bg=self.colors["BG"])
         bf.pack(pady=10)
 
@@ -352,8 +313,6 @@ class CardGame(tk.Tk):
             self._dis()
             self.after(900, self._bot)
 
-    # ── Rendu dynamique contraint (Max 10/ligne) ──────────
-
     def _redraw(self):
         cc = self.cc
         cw = cc.winfo_width()
@@ -370,7 +329,6 @@ class CardGame(tk.Tk):
         caw = 64
         cah = 96
         
-        # On force la grille à un maximum de 10 cartes par ligne
         cols = min(10, n) if n > 0 else 1
         rows = (n + cols - 1) // cols 
 
@@ -383,7 +341,6 @@ class CardGame(tk.Tk):
             r = i // cols
             c = i % cols
             
-            # Recalcul pour centrer la ligne actuelle
             cards_in_this_row = min(cols, n - r * cols)
             tot_w = cards_in_this_row * caw + (cards_in_this_row - 1) * GAP
             x0 = (cw - tot_w) / 2
@@ -397,24 +354,18 @@ class CardGame(tk.Tk):
             fill = self.colors["ACCENT"] if edge else self.colors["PANEL"]
             tfg  = self.colors["BG"] if edge else self.colors["WHITE"]
 
-            # Ombre portée
             cc.create_rectangle(bx + 3, by + 4, bx + caw + 3, by + cah + 4, 
                                 fill=shadow_color, outline="", stipple="gray50")
             
-            # Carte
             cc.create_rectangle(bx, by, bx + caw, by + cah, 
                                 fill=fill, outline=self.colors["GOLD"], width=2 if edge else 1)
             
-            # Valeur
             cc.create_text(cx, cy, text=str(v), font=(self.FONT, 20, "bold"), fill=tfg)
             
-            # Flèches
             if edge:
                 arr = "❮" if i == 0 else "❯"
                 cc.create_text(cx, cy + cah/2 - 12, text=arr, 
                                font=(self.FONT, 10), fill=self.colors["GOLD"])
-
-    # ── Logique de jeu ─────────────────────────────────────
 
     def _upd_turn(self):
         if self.mode == "pvp":
@@ -486,10 +437,6 @@ class CardGame(tk.Tk):
 
         self._upd_turn()
         self._ena()
-
-    # ══════════════════════════════════════════════════════
-    # ÉCRAN 4 — Résultat de la partie
-    # ══════════════════════════════════════════════════════
 
     def show_result(self):
         self.clear()
