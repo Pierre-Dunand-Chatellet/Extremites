@@ -6,13 +6,13 @@ Jeu de cartes : une rangée de cartes est posée, chaque joueur prend à son tou
 gauche ou celle de droite, et on compte les points à la fin. Simple à comprendre, moins
 simple à jouer correctement.
 
-En ligne : https://dunandchatellet.fr/extremites/extremites.html
+En ligne : https://dunandchatellet.fr/extremites/
 
 ## Deux versions du même jeu
 
 | Version | Fichiers |
 | --- | --- |
-| Originale, en Python (Tkinter) | `python-source/extremite.py`, compilée en `extremites.exe` |
+| Originale, en Python (Tkinter) | `python-source/extremite.py`, compilée en [`extremites.exe`](https://dunandchatellet.fr/extremites/extremites.exe) (sur le site, pas dans ce dépôt) |
 | Portage web, jouable sans rien installer | `extremites.html`, `extremites.css`, `extremites.js` |
 
 **Qui a écrit quoi :** la version Python est de moi. Le portage web (`extremites.html`,
@@ -25,7 +25,7 @@ Python, dont il reprend les règles et le déroulement.
 python python-source/extremite.py
 ```
 
-Tkinter est fourni avec Python. Le `.exe` livré n'est pas signé : Windows affiche
+Tkinter est fourni avec Python. Le `.exe` n'est pas signé : Windows affiche
 un avertissement SmartScreen au premier lancement.
 
 ---
